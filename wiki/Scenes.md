@@ -28,7 +28,7 @@ Stills are produced locally (`python -m vizops still <id>`) and committed to
 
 `ClaimGraph` — drawn from [`docs/C1_claim_relationship_graph.json`](https://github.com/larsbx/finite-mandelbrot-research/blob/main/docs/C1_claim_relationship_graph.json) in `larsbx/finite-mandelbrot-research`.
 
-_No still published yet._ Run `python -m vizops still c1-claim-graph` and commit `wiki/images/c1-claim-graph.png`.
+![C1 claim relationship graph](images/c1-claim-graph.png)
 
 > Generated from ledger.json by proof_records/generate_ledgers.py; the status label and the provenance class are that generator's, not this one's.
 
@@ -36,7 +36,7 @@ _No still published yet._ Run `python -m vizops still c1-claim-graph` and commit
 
 `ObjectCatalogue` — drawn from [`docs/catalogues/mathematical_objects.toml`](https://github.com/larsbx/pisot-substitution-conjecture-research/blob/main/docs/catalogues/mathematical_objects.toml) in `larsbx/pisot-substitution-conjecture-research`.
 
-_No still published yet._ Run `python -m vizops still psc-object-catalogue` and commit `wiki/images/psc-object-catalogue.png`.
+![PSC mathematical-object catalogue](images/psc-object-catalogue.png)
 
 > The single machine-readable source of docs/mathematical-object-catalogue.md.
 
@@ -44,7 +44,7 @@ _No still published yet._ Run `python -m vizops still psc-object-catalogue` and 
 
 `WakeCycleToMandelbrot` — drawn from [`oracles/rational_dynamics_py`](https://github.com/larsbx/finite-math-kernels/tree/9d27bc4508844e72ffc61acb8ba172f7346707d8/oracles/rational_dynamics_py) in `larsbx/finite-math-kernels` (vendored at `9d27bc450884`).
 
-_No still published yet._ Run `python -m vizops still wake-cycle-3-7` and commit `wiki/images/wake-cycle-3-7.png`.
+![3/7 wake cycle to Mandelbrot bulb root](images/wake-cycle-3-7.png)
 
 > Exact cycle data for p/q = 3/7 are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the root coordinate is a numerical display aid and the rational parameter-ray landing relation is the imported [DH/Mil00].
 
