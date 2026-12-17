@@ -5,7 +5,7 @@ import pytest
 
 from vizops.adapters import ADAPTERS
 from vizops.bridge import SPECIAL_ADAPTERS
-from vizops.sources import MANIFEST, Scene, SourceError, by_id, load, module
+from vizops.sources import MANIFEST, Scene, SourceError, by_id, load, module, names
 
 MANIFEST_HEAD = 'format = "vizops sources 1"\n'
 ENTRY = """
@@ -143,3 +143,17 @@ def test_an_exposition_loads_and_knows_which_revision_it_describes(tmp_path):
 def test_a_scene_without_an_exposition_is_never_stale(tmp_path):
     (scene,) = load(write(tmp_path, MANIFEST_HEAD + ENTRY.format(id="a")))
     assert not scene.exposition_stale("1" * 64)
+
+
+@pytest.mark.parametrize("entries", [
+    '[[name]]\nterm = "a"\n',
+    '[[name]]\nterm = "a"\nmeaning = "m"\nnote = "n"\n',
+    '[[name]]\nterm = "a"\nmeaning = "m"\n[[name]]\nterm = "a"\nmeaning = "n"\n',
+])
+def test_a_malformed_name_key_is_refused(tmp_path, entries):
+    with pytest.raises(SourceError, match="term and a meaning"):
+        names(write(tmp_path, MANIFEST_HEAD + entries))
+
+
+def test_the_shipped_name_key_loads():
+    assert {"C1", "PSC"} <= {n.term for n in names()}

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 from .outcome import EXIT_CODES, MEANING
-from .sources import Scene, load, pages
+from .sources import Scene, load, names, pages
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -32,7 +32,7 @@ MODULES = (
     "sources.py", "adapters.py", "figure.py", "layout.py",
     "palette.py", "outcome.py", "bridge.py", "scenes.py", "surfaces.py", "wiki.py",
     "atlas/build.py", "atlas/trace.py", "wake/build.py", "wake/scene.py", "bulbs/build.py",
-    "rauzy/build.py", "torus/build.py",
+    "rauzy/build.py", "torus/build.py", "stills/build.py",
 )
 
 
@@ -131,6 +131,12 @@ def gallery(scenes: Sequence[Scene]) -> str:
     return "\n".join(out).rstrip()
 
 
+
+def name_table(_: Sequence[Scene] = ()) -> str:
+    """The key to the repository and conjecture names the expositions use."""
+    return "\n".join(["| Name | What it is |", "| --- | --- |",
+                      *(f"| `{n.term}` | {n.meaning} |" for n in names())])
+
 def page_gallery(_: Sequence[Scene] = ()) -> str:
     """One section per page: how to build it, what it reads, where a published
     copy lives, and its still if one has been committed."""
@@ -155,6 +161,7 @@ BLOCKS = (
     Block("scene table", "vizops/sources.toml", scene_table),
     Block("outcome table", "EXIT_CODES and MEANING in vizops/outcome.py", outcome_table),
     Block("module table", "each module's own docstring", module_table),
+    Block("name key", "the [[name]] entries in vizops/sources.toml", name_table),
     Block("gallery", "vizops/sources.toml and the stills in wiki/images/", gallery),
     Block("page gallery", "the [[page]] entries in vizops/sources.toml and the stills in wiki/images/", page_gallery),
 )

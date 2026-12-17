@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>vizops scene stills</title>
+<meta name="claude:search" content="An explainer of the rendered vizops scene stills: each research diagram with why it matters, what to read in it and what it cannot show, plus a key to the repository and conjecture names. Dark editorial layout like a science magazine feature.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#181b22;--ink:#e8eaee;--muted:#9aa1ad;--line:#2a2f3a;--blue:#4f8fe6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:26ch}
+h3{font-size:1rem;margin:0 0 .4rem}
+p{margin:0 0 1rem;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,20px);margin-top:1.2rem}
+img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#1c1c1c}
+section{border-top:4px solid var(--c,var(--line))}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:1.6rem;align-items:start}
+ul{margin:0 0 1rem;padding-left:1.1rem}li{margin-bottom:.45rem}
+.not{border-left:3px solid var(--line);padding:.6rem 0 .6rem 1rem;color:var(--muted);font-size:.95rem}
+.src,footer p{font-size:.85rem;color:var(--muted)}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:900px}
+td{border-top:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}td:first-child{width:40%}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:2rem 0 2.5rem}
+.thumbs a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.3}
+.thumbs img{margin-bottom:.5rem}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Three pictures of where the proofs actually stand</h1>
+    <p class="lead">Each repository below keeps a machine-checked record of what it has proved, what it assumes and what is still open. Those records are accurate and hard to read; these frames make them readable at a glance. Nothing in a frame is recomputed: every box, colour and number is transcribed from the repository that owns it. The text is the same as the wiki's scene gallery, and each section names the source revision it was written against.</p>
+    <nav class="thumbs" id="thumbs" aria-label="Scenes"></nav>
+    <h3>Names used on this page</h3>
+    <div class="scroll"><table>__NAMES__</table></div>
+  </div>
+</header>
+__SECTIONS__
+<footer class="band">
+  <div class="wrap">
+    <p>Stills rendered with manimgl by <code>python -m vizops still</code>; this page built by <code>python -m vizops page scene-stills</code>. Each frame carries its source's digest. A picture is evidence of what one artifact said at one revision, not that its claims are true.</p>
+    <p>source: <code>__STAMP__</code></p>
+  </div>
+</footer>
+<script>
+{
+  const nav = document.getElementById('thumbs');
+  for (const s of document.querySelectorAll('section[id]')) {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    const img = s.querySelector('img').cloneNode();
+    img.loading = 'eager';
+    const label = document.createElement('span');
+    label.textContent = s.querySelector('h2').textContent;
+    a.append(img, label);
+    nav.append(a);
+  }
+}
+</script>
+</body>
+</html>

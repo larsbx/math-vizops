@@ -209,8 +209,9 @@ def read_artifact(owner: str, repo: str, path: str, checkout: Path) -> tuple[byt
     return raw, hashlib.sha256(raw).hexdigest()
 
 
-def load(manifest: Path = MANIFEST) -> tuple[Scene, ...]:
-    data = tomllib.loads(manifest.read_text(encoding="utf-8"))
+def load(manifest: Path = MANIFEST, *, text: str | None = None) -> tuple[Scene, ...]:
+    """The scenes `manifest` declares; `text`, when given, is its already-read content."""
+    data = tomllib.loads(manifest.read_text(encoding="utf-8") if text is None else text)
     if data.get("format") != FORMAT:
         raise SourceError(f"{manifest}: format is {data.get('format')!r}, expected {FORMAT!r}")
     entries = data.get("scene", [])
@@ -253,6 +254,27 @@ def load(manifest: Path = MANIFEST) -> tuple[Scene, ...]:
     if problems:
         raise SourceError("\n  ".join((f"{manifest} refused:", *problems)))
     return tuple(scenes)
+
+
+@dataclass(frozen=True, slots=True)
+class Name:
+    """One name the surfaces use, and what it refers to."""
+
+    term: str
+    meaning: str
+
+
+def names(manifest: Path = MANIFEST, *, text: str | None = None) -> tuple[Name, ...]:
+    """The `[[name]]` key: each repository and conjecture the surfaces mention."""
+    data = tomllib.loads(manifest.read_text(encoding="utf-8") if text is None else text)
+    entries = data.get("name", [])
+    bad = [i for i, e in enumerate(entries) if not isinstance(e, dict) or set(e) != {"term", "meaning"}
+           or not all(isinstance(v, str) and v for v in e.values())]
+    terms = [e.get("term") for e in entries if isinstance(e, dict)]
+    if bad or len(terms) != len(set(terms)):
+        raise SourceError(f"{manifest} refused: each [[name]] needs exactly a term and a meaning, "
+                          f"and no term twice (entries {bad or 'repeat a term'})")
+    return tuple(Name(**e) for e in entries)
 
 
 @dataclass(frozen=True, slots=True)

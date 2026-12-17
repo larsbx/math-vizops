@@ -143,3 +143,45 @@ also = [
   "larsbx/pisot-substitution-conjecture-research:evidence/rauzy-torus-2026-10-21/SHA256SUMS",
 ]
 note = "Points, subtile letters, certified frequency floors and lift profiles are that repository's exact kernel output, replayed there by an independent oracle; the bundle is diagnostic and a lift profile certifies no covering degree. The fold of points, the torus embedding and the frequency-triangle placement are display aids."
+
+[[page]]
+id = "scene-stills"
+title = "Scene stills and why they matter"
+repo = "larsbx/math-vizops"
+path = "vizops/sources.toml"
+builder = "stills"
+artifact = "https://claude.ai/artifact/PqW3g6VeEo6jQaQbcVd5Vc"
+also = [
+  "larsbx/math-vizops:wiki/images/c1-claim-graph.png",
+  "larsbx/math-vizops:wiki/images/psc-object-catalogue.png",
+  "larsbx/math-vizops:wiki/images/wake-cycle-3-7.png",
+]
+note = "Every scene that carries an exposition, with its committed still and that exposition, read from this registry at the digest stamped on the page. The text is this repository's; each exposition names the source revision it was written against."
+
+# The names the surfaces use. Four repositories and two conjectures meet in
+# them, and they are different things: every exposition names a repository in
+# full and keeps a conjecture apart from the repository that studies it.
+
+[[name]]
+term = "finite-mandelbrot-research"
+meaning = "The repository that owns C1 and the C1 claim graph"
+
+[[name]]
+term = "finite-math-kernels"
+meaning = "The estate's shared library of exact kernels; rational_dynamics_py lives here"
+
+[[name]]
+term = "mandelbrot-bulbs-and-ford-circles-research"
+meaning = "The repository kernel/bulbford/wake.py was ported from"
+
+[[name]]
+term = "pisot-substitution-conjecture-research"
+meaning = "The repository that studies PSC and owns the object catalogue"
+
+[[name]]
+term = "C1"
+meaning = "A conjecture in finite-mandelbrot-research: finite separators tell apart every two distinct boundary points of the Mandelbrot set"
+
+[[name]]
+term = "PSC"
+meaning = "The Pisot Substitution Conjecture, a published mathematical problem, not a repository"

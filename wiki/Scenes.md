@@ -24,14 +24,19 @@ Stills are produced locally (`python -m vizops still <id>`) and committed to
 Four repositories and two conjectures appear below. They are different
 things, and the text names each one in full:
 
+<!-- BEGIN generated name key (python -m vizops --write); do not edit between the markers -->
+<!-- Rendered by vizops/surfaces.py from the [[name]] entries in vizops/sources.toml. -->
+
 | Name | What it is |
 | --- | --- |
-| `finite-mandelbrot-research` | The repository that owns C1 and the claim graph |
-| `finite-math-kernels` | The estate's shared library of exact kernels; `rational_dynamics_py` lives here |
-| `mandelbrot-bulbs-and-ford-circles-research` | The repository `kernel/bulbford/wake.py` was ported from |
+| `finite-mandelbrot-research` | The repository that owns C1 and the C1 claim graph |
+| `finite-math-kernels` | The estate's shared library of exact kernels; rational_dynamics_py lives here |
+| `mandelbrot-bulbs-and-ford-circles-research` | The repository kernel/bulbford/wake.py was ported from |
 | `pisot-substitution-conjecture-research` | The repository that studies PSC and owns the object catalogue |
-| C1 | A conjecture in `finite-mandelbrot-research`: finite separators tell apart every two boundary points |
-| PSC | The Pisot Substitution Conjecture, a published mathematical problem, not a repository |
+| `C1` | A conjecture in finite-mandelbrot-research: finite separators tell apart every two distinct boundary points of the Mandelbrot set |
+| `PSC` | The Pisot Substitution Conjecture, a published mathematical problem, not a repository |
+
+<!-- END generated name key -->
 
 <!-- BEGIN generated gallery (python -m vizops --write); do not edit between the markers -->
 <!-- Rendered by vizops/surfaces.py from vizops/sources.toml and the stills in wiki/images/. -->

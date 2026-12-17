@@ -68,4 +68,14 @@ republish it when its sources move.
 
 > Points, subtile letters, certified frequency floors and lift profiles are that repository's exact kernel output, replayed there by an independent oracle; the bundle is diagnostic and a lift profile certifies no covering degree. The fold of points, the torus embedding and the frequency-triangle placement are display aids.
 
+### Scene stills and why they matter
+
+`python -m vizops page scene-stills` — reads [`vizops/sources.toml`](https://github.com/larsbx/math-vizops/blob/main/vizops/sources.toml) in `larsbx/math-vizops`, [`wiki/images/c1-claim-graph.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/c1-claim-graph.png) in `larsbx/math-vizops`, [`wiki/images/psc-object-catalogue.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/psc-object-catalogue.png) in `larsbx/math-vizops`, [`wiki/images/wake-cycle-3-7.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/wake-cycle-3-7.png) in `larsbx/math-vizops`.
+
+**View it:** [Scene stills and why they matter](https://claude.ai/artifact/PqW3g6VeEo6jQaQbcVd5Vc) — a published build, private to its owner until shared.
+
+![Scene stills and why they matter](images/scene-stills.png)
+
+> Every scene that carries an exposition, with its committed still and that exposition, read from this registry at the digest stamped on the page. The text is this repository's; each exposition names the source revision it was written against.
+
 <!-- END generated page gallery -->
