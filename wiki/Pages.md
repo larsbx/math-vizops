@@ -32,6 +32,8 @@ republish it when its sources move.
 
 `python -m vizops page wake-to-mandelbrot` — reads [`oracles/rational_dynamics_py`](https://github.com/larsbx/finite-math-kernels/tree/9d27bc4508844e72ffc61acb8ba172f7346707d8/oracles/rational_dynamics_py) in `larsbx/finite-math-kernels` (vendored at `9d27bc450884`).
 
+**View it:** [Wake cycle to Mandelbrot bulb root](https://claude.ai/artifact/FGNduqbPZJLoRQ9PDnPcpx) — a published build, private to its owner until shared.
+
 ![Wake cycle to Mandelbrot bulb root](images/wake-to-mandelbrot.png)
 
 > Rotation words, doubling cycles and characteristic pairs are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the raster, the root coordinate and the dashed rays are display aids. The landing relation is the imported [DH/Mil00].

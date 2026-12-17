@@ -74,6 +74,7 @@ repo = "larsbx/finite-math-kernels"
 path = "oracles/rational_dynamics_py"
 vendored = "rational_dynamics_py"
 builder = "wake"
+artifact = "https://claude.ai/artifact/FGNduqbPZJLoRQ9PDnPcpx"
 note = "Rotation words, doubling cycles and characteristic pairs are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the raster, the root coordinate and the dashed rays are display aids. The landing relation is the imported [DH/Mil00]."
 
 [[page]]
