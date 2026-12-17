@@ -18,6 +18,13 @@ adapter = "typed_graph"
 scene = "ClaimGraph"
 """
 
+EXPOSITION = """why = "w"
+reading = ["r"]
+limits = "l"
+written_against = "{digest}"
+"""
+DIGEST = "0" * 64
+
 
 def write(tmp_path, text):
     manifest = tmp_path / "sources.toml"
@@ -97,6 +104,8 @@ def test_module_loading_does_not_swallow_process_control(tmp_path):
         (MANIFEST_HEAD + ENTRY.format(id="a") + ENTRY.format(id="a"), "declared twice"),
         (MANIFEST_HEAD + '[[scene]]\nid = "a"\n', "lacks title, repo, path, adapter, scene"),
         (MANIFEST_HEAD + ENTRY.format(id="a") + 'colour = "blue"\n', "unknown field(s) colour"),
+        (MANIFEST_HEAD + ENTRY.format(id="a") + 'why = "w"\n', "lacks reading, limits, written_against"),
+        (MANIFEST_HEAD + ENTRY.format(id="a") + EXPOSITION.format(digest="abc"), "not a sha256 hex digest"),
     ],
 )
 def test_a_malformed_manifest_is_refused(tmp_path, text, expected):
@@ -122,3 +131,15 @@ def test_upstream_module_controls_its_own_annotation_semantics(tmp_path, supplie
         assert annotation == "A"
     else:
         assert annotation is loaded.A
+
+
+def test_an_exposition_loads_and_knows_which_revision_it_describes(tmp_path):
+    (scene,) = load(write(tmp_path, MANIFEST_HEAD + ENTRY.format(id="a") + EXPOSITION.format(digest=DIGEST)))
+    assert scene.reading == ("r",)
+    assert not scene.exposition_stale(DIGEST)
+    assert scene.exposition_stale("1" * 64)
+
+
+def test_a_scene_without_an_exposition_is_never_stale(tmp_path):
+    (scene,) = load(write(tmp_path, MANIFEST_HEAD + ENTRY.format(id="a")))
+    assert not scene.exposition_stale("1" * 64)

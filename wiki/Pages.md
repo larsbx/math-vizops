@@ -36,7 +36,7 @@ republish it when its sources move.
 
 ![Wake cycle to Mandelbrot bulb root](images/wake-to-mandelbrot.png)
 
-> Rotation words, doubling cycles and characteristic pairs are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the raster, the root coordinate and the dashed rays are display aids. The landing relation is the imported [DH/Mil00].
+> Rotation words, doubling cycles and characteristic pairs are the vendored rational_dynamics_py's (ported from kernel/bulbford/wake.py in mandelbrot-bulbs-and-ford-circles-research); the raster, the root coordinate and the dashed rays are display aids. The landing relation is the imported [DH/Mil00].
 
 ### Bulbs & Ford Circles
 

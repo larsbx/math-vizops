@@ -51,6 +51,9 @@ def report(scenes: Sequence[Scene], sources: Path | None) -> int:
             continue
         print(f"ready     {scene.id}: {drawn.title}")
         print(f"          {drawn.provenance.stamp}")
+        if scene.exposition_stale(drawn.provenance.digest):
+            print(f"          exposition written against sha256:{scene.written_against[:12]}; "
+                  "reread it against this revision and update written_against")
         if isinstance(drawn, WakeCycleFigure):
             print(
                 f"          {drawn.q}-cycle · θ₋={drawn.theta_minus}/{drawn.denominator} · "

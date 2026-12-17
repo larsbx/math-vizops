@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import importlib
 import importlib.util
+import re
 import sys
 import tomllib
 from dataclasses import dataclass
@@ -32,6 +33,8 @@ from typing import Mapping
 
 MANIFEST = Path(__file__).resolve().parent / "sources.toml"
 FORMAT = "vizops sources 1"
+#: A scene's exposition is all of these or none of them.
+EXPOSITION = ("why", "reading", "limits", "written_against")
 #: Where sibling checkouts live, relative to this repository's own root.
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 #: The vendoring manifest. In the source tree it is the repository root's
@@ -146,6 +149,16 @@ class Scene:
     note: str = ""
     #: The `vendored.toml` package the artifact is read from, instead of a checkout.
     vendored: str = ""
+    #: Why the figure matters, what to read in it and what it cannot show. It is
+    #: prose about one revision of the source, so it names that revision's sha256.
+    why: str = ""
+    reading: tuple[str, ...] = ()
+    limits: str = ""
+    written_against: str = ""
+
+    def exposition_stale(self, digest: str) -> bool:
+        """True when the exposition describes a revision other than `digest`."""
+        return bool(self.written_against) and self.written_against != digest
 
     @property
     def checkout(self) -> str:
@@ -219,7 +232,15 @@ def load(manifest: Path = MANIFEST) -> tuple[Scene, ...]:
         if entry["id"] in seen:
             problems.append(f"scene {entry['id']}: declared twice")
         seen.add(entry["id"])
-        scene = Scene(**entry)
+        given = [f for f in EXPOSITION if entry.get(f)]
+        if given and len(given) < len(EXPOSITION):
+            problems.append(f"scene {entry['id']}: an exposition needs all of {', '.join(EXPOSITION)}; "
+                            f"lacks {', '.join(f for f in EXPOSITION if f not in given)}")
+            continue
+        if given and not re.fullmatch(r"[0-9a-f]{64}", entry["written_against"]):
+            problems.append(f"scene {entry['id']}: written_against is not a sha256 hex digest")
+            continue
+        scene = Scene(**{**entry, "reading": tuple(entry.get("reading", ()))})
         if scene.vendored:
             try:
                 scene.pin()

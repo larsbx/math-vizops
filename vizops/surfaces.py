@@ -120,6 +120,12 @@ def gallery(scenes: Sequence[Scene]) -> str:
                 [f"_No still published yet._ Run `python -m vizops still {scene.id}` "
                  f"and commit `wiki/{IMAGES}/{scene.id}.png`."])
         out += [""]
+        if scene.why:
+            out += [f"**Why it matters.** {scene.why}", "", "**What to read in it.**", "",
+                    *(f"- {line}" for line in scene.reading), "",
+                    f"**What it can't show.** {scene.limits}", "",
+                    f"_Written against the source at `sha256:{scene.written_against[:12]}`; "
+                    "`python -m vizops` says so once the source moves._", ""]
         if scene.note:
             out += [f"> {scene.note}", ""]
     return "\n".join(out).rstrip()

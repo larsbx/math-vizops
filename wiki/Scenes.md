@@ -21,6 +21,18 @@ Stills are produced locally (`python -m vizops still <id>`) and committed to
 `wiki/images/`; CI cannot render them, for the reasons in
 [[Rendering and viewing]].
 
+Four repositories and two conjectures appear below. They are different
+things, and the text names each one in full:
+
+| Name | What it is |
+| --- | --- |
+| `finite-mandelbrot-research` | The repository that owns C1 and the claim graph |
+| `finite-math-kernels` | The estate's shared library of exact kernels; `rational_dynamics_py` lives here |
+| `mandelbrot-bulbs-and-ford-circles-research` | The repository `kernel/bulbford/wake.py` was ported from |
+| `pisot-substitution-conjecture-research` | The repository that studies PSC and owns the object catalogue |
+| C1 | A conjecture in `finite-mandelbrot-research`: finite separators tell apart every two boundary points |
+| PSC | The Pisot Substitution Conjecture, a published mathematical problem, not a repository |
+
 <!-- BEGIN generated gallery (python -m vizops --write); do not edit between the markers -->
 <!-- Rendered by vizops/surfaces.py from vizops/sources.toml and the stills in wiki/images/. -->
 
@@ -30,6 +42,18 @@ Stills are produced locally (`python -m vizops still <id>`) and committed to
 
 ![C1 claim relationship graph](images/c1-claim-graph.png)
 
+**Why it matters.** C1 is the priority-zero conjecture of `finite-mandelbrot-research`: two distinct boundary points of the Mandelbrot set are always told apart by some finite separator certificate. That repository's proof definition (`docs/C1_proof_definition_and_priority.md`) rates C1's global form at the strength of MLC, the local connectivity of the Mandelbrot set, which is a central open problem in complex dynamics. The graph shows how far that repository's finite, machine-checked route to C1 is from complete: none of the eight blocks C1 requires is proved yet.
+
+**What to read in it.**
+
+- Every solid line runs from a required block into `C1`; every dashed line ties the same block to the declared assumption set `RequiredBlocksAssumed`. C1 is proved only when all eight are.
+- Seven blocks are `SCAFFOLDED`: a checker shape exists, the proof object does not. The eighth, `ResidualClosureNoMissingLinks`, is the `OPEN_FRONTIER` that `finite-mandelbrot-research` names as its priority-zero bottleneck.
+- The two theorem-backed claims on the left, the theorem-tag import ledger and its assumption-payload schema, have no edges: nothing proved so far feeds C1 yet.
+
+**What it can't show.** Progress inside a block: the frame shows status labels, so a nearly finished scaffold and an empty one look the same.
+
+_Written against the source at `sha256:b4d96a197b17`; `python -m vizops` says so once the source moves._
+
 > Generated from ledger.json by proof_records/generate_ledgers.py; the status label and the provenance class are that generator's, not this one's.
 
 ### PSC mathematical-object catalogue
@@ -37,6 +61,18 @@ Stills are produced locally (`python -m vizops still <id>`) and committed to
 `ObjectCatalogue` — drawn from [`docs/catalogues/mathematical_objects.toml`](https://github.com/larsbx/pisot-substitution-conjecture-research/blob/main/docs/catalogues/mathematical_objects.toml) in `larsbx/pisot-substitution-conjecture-research`.
 
 ![PSC mathematical-object catalogue](images/psc-object-catalogue.png)
+
+**Why it matters.** The Pisot Substitution Conjecture (PSC) asks whether a primitive, irreducible Pisot substitution always gives a dynamical system with pure discrete spectrum. Its classical stationary case now has an externally machine-verified proof by Liu and Liu, which `pisot-substitution-conjecture-research` recorded on 2026-12-12; the nonstationary S-adic case is still open. That repository's own work now aims at constructive witnesses and effective bounds, including for non-unimodular substitutions, and this catalogue is the vocabulary that work is written in.
+
+**What to read in it.**
+
+- 12 of the 22 objects are finite-state. The repository's method turns the spectral question into overlap and coincidence automata, which finite computation can settle.
+- Edges run from substitution dynamics on the left, through the automata, into exact algebra: the incidence matrix, the cubic Perron field element and the wedge defect.
+- The certificates column holds a single object, and the catalogue says certificates are "never general theorems by themselves".
+
+**What it can't show.** Which relations are proved: every edge is a declared `related` relation with no proof status, so the picture assigns none.
+
+_Written against the source at `sha256:d85858b63948`; `python -m vizops` says so once the source moves._
 
 > The single machine-readable source of docs/mathematical-object-catalogue.md.
 
@@ -46,7 +82,19 @@ Stills are produced locally (`python -m vizops still <id>`) and committed to
 
 ![3/7 wake cycle to Mandelbrot bulb root](images/wake-cycle-3-7.png)
 
-> Exact cycle data for p/q = 3/7 are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the root coordinate is a numerical display aid and the rational parameter-ray landing relation is the imported [DH/Mil00].
+**Why it matters.** The numbers come from `rational_dynamics_py` in `finite-math-kernels`, the estate's shared library of exact kernels, ported there from `kernel/bulbford/wake.py` in `mandelbrot-bulbs-and-ford-circles-research`. Seven doublings modulo 127 return 21 to itself, and the adjacent angles 41/127 and 42/127 name the two external rays that land together at the root of the 3/7 bulb and cut its wake off from the rest of the Mandelbrot set. Integer arithmetic fixes the angles exactly; only the landing is imported theory. One connection is drawn here and by neither repository: a landing pair of rational rays is the kind of separator that C1, in `finite-mandelbrot-research`, asks a finite catalogue to supply for every pair of distinct boundary points.
+
+**What to read in it.**
+
+- The ring is the exact orbit 21 → 42 → 84 → 41 → 82 → 37 → 74 → 21 under doubling mod 127.
+- Sorted by angle, 41 and 42 are the closest adjacent pair, which makes them the characteristic pair.
+- Violet marks the one step taken on trust: that the two rays land together is the imported Douady–Hubbard / Milnor result [DH/Mil00].
+
+**What it can't show.** The rays and the root themselves: the dashed curves are schematic, and the root c ≈ −0.606357 + 0.412400i is a numerical display aid.
+
+_Written against the source at `sha256:c16a8000be2b`; `python -m vizops` says so once the source moves._
+
+> Exact cycle data for p/q = 3/7 are the vendored rational_dynamics_py's (ported from kernel/bulbford/wake.py in mandelbrot-bulbs-and-ford-circles-research); the root coordinate is a numerical display aid and the rational parameter-ray landing relation is the imported [DH/Mil00].
 
 <!-- END generated gallery -->
 

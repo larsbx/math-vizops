@@ -110,3 +110,16 @@ def test_the_real_torus_bundle_vouches_for_itself_and_transcribes():
     assert [s["name"] for s in data["specimens"]] == ["tribonacci", "flipped_tribonacci", "smith"]
     assert [c["name"] for c in data["controls"]] == ["nonunit_control"]
     assert len(data["corpus"]["rows"]) == 2628 and data["corpus"]["refused"]["count"] == 1926
+
+
+@pytest.mark.parametrize("scene", [s for s in load() if s.why], ids=lambda s: s.id)
+def test_every_exposition_describes_the_revision_the_estate_has_now(scene):
+    """An exposition quotes numbers from its source, so a moved source makes it
+    a claim about a revision nobody is looking at."""
+    if not scene.vendored and not scene.artifact(root()).is_file():
+        message = f"no checkout of {scene.repo} under {root()}"
+        pytest.fail(message) if REQUIRED else pytest.skip(message)
+    digest = figure(scene).provenance.digest
+    assert not scene.exposition_stale(digest), (
+        f"{scene.id}: exposition written against sha256:{scene.written_against[:12]}, "
+        f"source now at sha256:{digest[:12]}; reread it and update written_against")

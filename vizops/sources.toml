@@ -21,6 +21,13 @@
 # from, and the stamped digest covers its whole pinned file set. Today that is finite-math-kernels'
 # `rational_dynamics_py`, which the wake scene and page call.
 
+#
+# A scene may carry an exposition for the wiki gallery: `why` it matters, what to
+# read in it (`reading`), and its `limits`. It is prose about one revision of the source,
+# so `written_against` names that revision's full sha256; `python -m vizops`
+# says when the source has moved and tests/test_estate.py fails on it. Name every
+# repository in full, and keep a conjecture apart from the repository studying it.
+
 format = "vizops sources 1"
 
 [[scene]]
@@ -31,6 +38,14 @@ path = "docs/C1_claim_relationship_graph.json"
 adapter = "typed_graph"
 scene = "ClaimGraph"
 note = "Generated from ledger.json by proof_records/generate_ledgers.py; the status label and the provenance class are that generator's, not this one's."
+why = """C1 is the priority-zero conjecture of `finite-mandelbrot-research`: two distinct boundary points of the Mandelbrot set are always told apart by some finite separator certificate. That repository's proof definition (`docs/C1_proof_definition_and_priority.md`) rates C1's global form at the strength of MLC, the local connectivity of the Mandelbrot set, which is a central open problem in complex dynamics. The graph shows how far that repository's finite, machine-checked route to C1 is from complete: none of the eight blocks C1 requires is proved yet."""
+reading = [
+  "Every solid line runs from a required block into `C1`; every dashed line ties the same block to the declared assumption set `RequiredBlocksAssumed`. C1 is proved only when all eight are.",
+  "Seven blocks are `SCAFFOLDED`: a checker shape exists, the proof object does not. The eighth, `ResidualClosureNoMissingLinks`, is the `OPEN_FRONTIER` that `finite-mandelbrot-research` names as its priority-zero bottleneck.",
+  "The two theorem-backed claims on the left, the theorem-tag import ledger and its assumption-payload schema, have no edges: nothing proved so far feeds C1 yet.",
+]
+limits = "Progress inside a block: the frame shows status labels, so a nearly finished scaffold and an empty one look the same."
+written_against = "b4d96a197b174917a100ff844ed7548a778a68a60d35edf9385fee5dfcb87bf0"
 
 [[scene]]
 id = "psc-object-catalogue"
@@ -40,6 +55,14 @@ path = "docs/catalogues/mathematical_objects.toml"
 adapter = "object_catalogue"
 scene = "ObjectCatalogue"
 note = "The single machine-readable source of docs/mathematical-object-catalogue.md."
+why = """The Pisot Substitution Conjecture (PSC) asks whether a primitive, irreducible Pisot substitution always gives a dynamical system with pure discrete spectrum. Its classical stationary case now has an externally machine-verified proof by Liu and Liu, which `pisot-substitution-conjecture-research` recorded on 2026-12-12; the nonstationary S-adic case is still open. That repository's own work now aims at constructive witnesses and effective bounds, including for non-unimodular substitutions, and this catalogue is the vocabulary that work is written in."""
+reading = [
+  "12 of the 22 objects are finite-state. The repository's method turns the spectral question into overlap and coincidence automata, which finite computation can settle.",
+  "Edges run from substitution dynamics on the left, through the automata, into exact algebra: the incidence matrix, the cubic Perron field element and the wedge defect.",
+  "The certificates column holds a single object, and the catalogue says certificates are \"never general theorems by themselves\".",
+]
+limits = "Which relations are proved: every edge is a declared `related` relation with no proof status, so the picture assigns none."
+written_against = "d85858b63948dd7293ddc52acdbc31e54467ad44bb7a7d44796152fdc016b74d"
 
 [[scene]]
 id = "wake-cycle-3-7"
@@ -49,7 +72,15 @@ path = "oracles/rational_dynamics_py"
 vendored = "rational_dynamics_py"
 adapter = "wake_module"
 scene = "WakeCycleToMandelbrot"
-note = "Exact cycle data for p/q = 3/7 are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the root coordinate is a numerical display aid and the rational parameter-ray landing relation is the imported [DH/Mil00]."
+note = "Exact cycle data for p/q = 3/7 are the vendored rational_dynamics_py's (ported from kernel/bulbford/wake.py in mandelbrot-bulbs-and-ford-circles-research); the root coordinate is a numerical display aid and the rational parameter-ray landing relation is the imported [DH/Mil00]."
+why = """The numbers come from `rational_dynamics_py` in `finite-math-kernels`, the estate's shared library of exact kernels, ported there from `kernel/bulbford/wake.py` in `mandelbrot-bulbs-and-ford-circles-research`. Seven doublings modulo 127 return 21 to itself, and the adjacent angles 41/127 and 42/127 name the two external rays that land together at the root of the 3/7 bulb and cut its wake off from the rest of the Mandelbrot set. Integer arithmetic fixes the angles exactly; only the landing is imported theory. One connection is drawn here and by neither repository: a landing pair of rational rays is the kind of separator that C1, in `finite-mandelbrot-research`, asks a finite catalogue to supply for every pair of distinct boundary points."""
+reading = [
+  "The ring is the exact orbit 21 → 42 → 84 → 41 → 82 → 37 → 74 → 21 under doubling mod 127.",
+  "Sorted by angle, 41 and 42 are the closest adjacent pair, which makes them the characteristic pair.",
+  "Violet marks the one step taken on trust: that the two rays land together is the imported Douady–Hubbard / Milnor result [DH/Mil00].",
+]
+limits = "The rays and the root themselves: the dashed curves are schematic, and the root c ≈ −0.606357 + 0.412400i is a numerical display aid."
+written_against = "c16a8000be2bac1ddc937901e1afa9532d43044b0772514b0a61e28d8a888c16"
 
 # A page is a self-contained HTML surface rather than a manim scene, built by
 # `builder` (a package under vizops/). Its source is code the owning repository
@@ -75,7 +106,7 @@ path = "oracles/rational_dynamics_py"
 vendored = "rational_dynamics_py"
 builder = "wake"
 artifact = "https://claude.ai/artifact/FGNduqbPZJLoRQ9PDnPcpx"
-note = "Rotation words, doubling cycles and characteristic pairs are the vendored rational_dynamics_py's (ported from the bulbs repository's kernel/bulbford/wake.py); the raster, the root coordinate and the dashed rays are display aids. The landing relation is the imported [DH/Mil00]."
+note = "Rotation words, doubling cycles and characteristic pairs are the vendored rational_dynamics_py's (ported from kernel/bulbford/wake.py in mandelbrot-bulbs-and-ford-circles-research); the raster, the root coordinate and the dashed rays are display aids. The landing relation is the imported [DH/Mil00]."
 
 [[page]]
 id = "bulbs-and-ford-circles"
