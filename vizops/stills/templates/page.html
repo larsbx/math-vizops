@@ -27,6 +27,8 @@ ul{margin:0 0 1rem;padding-left:1.1rem}li{margin-bottom:.45rem}
 .src,footer p{font-size:.85rem;color:var(--muted)}
 code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
 .scroll{overflow-x:auto}
+.background{margin:1.6rem 0 2.4rem}.background img{margin:.4rem 0 1.4rem}
+.background p{font-size:1.05rem}
 table{border-collapse:collapse;width:100%;max-width:900px}
 td{border-top:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}td:first-child{width:40%}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:2rem 0 2.5rem}
@@ -57,7 +59,7 @@ __SECTIONS__
   for (const s of document.querySelectorAll('section[id]')) {
     const a = document.createElement('a');
     a.href = '#' + s.id;
-    const img = s.querySelector('img').cloneNode();
+    const img = s.querySelector('img.still').cloneNode();
     img.loading = 'eager';
     const label = document.createElement('span');
     label.textContent = s.querySelector('h2').textContent;

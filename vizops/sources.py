@@ -34,7 +34,7 @@ from typing import Mapping
 MANIFEST = Path(__file__).resolve().parent / "sources.toml"
 FORMAT = "vizops sources 1"
 #: A scene's exposition is all of these or none of them.
-EXPOSITION = ("why", "reading", "limits", "written_against")
+EXPOSITION = ("context", "why", "reading", "limits", "written_against")
 #: Where sibling checkouts live, relative to this repository's own root.
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 #: The vendoring manifest. In the source tree it is the repository root's
@@ -149,8 +149,10 @@ class Scene:
     note: str = ""
     #: The `vendored.toml` package the artifact is read from, instead of a checkout.
     vendored: str = ""
-    #: Why the figure matters, what to read in it and what it cannot show. It is
-    #: prose about one revision of the source, so it names that revision's sha256.
+    #: The background a reader needs first, in the subject's classical terms; why
+    #: the figure matters; what to read in it; and what it cannot show. It is prose
+    #: about one revision of the source, so it names that revision's sha256.
+    context: str = ""
     why: str = ""
     reading: tuple[str, ...] = ()
     limits: str = ""

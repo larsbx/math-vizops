@@ -104,8 +104,14 @@ def module_table(_: Sequence[Scene] = ()) -> str:
     return "\n".join(rows)
 
 
+def context_still(scene_id: str) -> str:
+    """The file name of a scene's optional background picture, beside its still."""
+    return f"{scene_id}-context.png"
+
+
 def gallery(scenes: Sequence[Scene]) -> str:
-    """One section per scene, with its still if one has been published.
+    """One section per scene: its background first where it has an exposition,
+    then its still if one has been published, then what the still shows.
 
     A still is a file in the repository, so what this renders is a fact about
     the checkout and `--check` can hold it. An unrendered scene says so in
@@ -116,6 +122,11 @@ def gallery(scenes: Sequence[Scene]) -> str:
         still = WIKI / IMAGES / f"{scene.id}.png"
         out += [f"### {scene.title}", "",
                 f"`{scene.scene}` — drawn from {source_link(scene.repo, scene.path, scene.pin())}.", ""]
+        if scene.context:
+            picture = context_still(scene.id)
+            out += ["**The background.**", "",
+                    *([f"![{scene.title}: where it is]({IMAGES}/{picture})", ""] if (WIKI / IMAGES / picture).is_file() else []),
+                    scene.context, "", "**The figure.**", ""]
         out += ([f"![{scene.title}]({IMAGES}/{scene.id}.png)"] if still.is_file() else
                 [f"_No still published yet._ Run `python -m vizops still {scene.id}` "
                  f"and commit `wiki/{IMAGES}/{scene.id}.png`."])

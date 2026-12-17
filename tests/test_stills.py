@@ -3,12 +3,13 @@
 import base64
 import hashlib
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
 from vizops.outcome import Refused, Rendered
 from vizops.sources import Page, load, pages
-from vizops.stills.build import PNG, build, still_path
+from vizops.stills.build import PNG, build, context_path, still_path
 
 REGISTRY = """format = "vizops sources 1"
 
@@ -19,6 +20,7 @@ repo = "larsbx/x"
 path = "p.json"
 adapter = "typed_graph"
 scene = "ClaimGraph"
+context = "Background for `a`.\\n\\nA second paragraph."
 why = "It matters for `C1` & <script>."
 reading = ["Look at `a`."]
 limits = "Not this."
@@ -58,6 +60,19 @@ def test_the_page_carries_each_exposition_beside_its_embedded_still(estate, tmp_
     assert f"data:image/png;base64,{base64.b64encode(STILL).decode()}" in html
     assert "It matters for <code>C1</code> &amp; &lt;script&gt;." in html
     assert "<li>Look at <code>a</code>.</li>" in html
+    assert "<p>Background for <code>a</code>.</p><p>A second paragraph.</p>" in html
+    assert html.index("The background") < html.index('class="still"')
+
+
+def test_a_committed_background_picture_is_embedded_and_must_be_listed(estate, tmp_path):
+    picture = PNG + b"background"
+    (estate / "math-vizops" / "wiki" / "images" / "a-context.png").write_bytes(picture)
+    unlisted = build(PAGE, estate, out=tmp_path / "x.html")
+    assert isinstance(unlisted, Refused) and "a-context.png" in unlisted.reason
+    listed = replace(PAGE, also=(*PAGE.also, "larsbx/math-vizops:wiki/images/a-context.png"))
+    assert isinstance(build(listed, estate, out=tmp_path / "y.html"), Rendered)
+    html = (tmp_path / "y.html").read_text(encoding="utf-8")
+    assert f"data:image/png;base64,{base64.b64encode(picture).decode()}" in html
     assert "Scene &lt;A&gt;" in html
     assert 'id="b"' not in html  # no exposition, no section
     assert "<td><code>larsbx/x</code></td><td>A repository</td>" in html
@@ -87,7 +102,7 @@ def test_also_must_list_exactly_the_stills_of_the_expositions(estate, tmp_path, 
 
 def test_a_registry_with_no_exposition_is_refused(estate, tmp_path):
     registry = estate / "math-vizops" / "vizops" / "sources.toml"
-    registry.write_text(REGISTRY.split("why =")[0] + REGISTRY.split('written_against = "' + "0" * 64 + '"')[1],
+    registry.write_text(REGISTRY.split("context =")[0] + REGISTRY.split('written_against = "' + "0" * 64 + '"')[1],
                         encoding="utf-8")
     outcome = build(replace(PAGE, also=()), estate, out=tmp_path / "x.html")
     assert isinstance(outcome, Refused) and "carries an exposition" in outcome.reason
@@ -97,6 +112,9 @@ def test_a_dataset_is_refused(estate, tmp_path):
     assert isinstance(build(PAGE, estate, dataset=tmp_path, out=tmp_path / "x.html"), Refused)
 
 
-def test_the_shipped_page_lists_the_stills_of_the_shipped_expositions():
+def test_the_shipped_page_lists_the_stills_and_backgrounds_of_the_shipped_expositions():
     (page,) = [p for p in pages() if p.builder == "stills"]
-    assert set(page.also) == {f"{page.repo}:{still_path(s)}" for s in load() if s.why}
+    root = Path(__file__).resolve().parents[1]
+    told = [s for s in load() if s.why]
+    backgrounds = {context_path(s) for s in told if (root / context_path(s)).is_file()}
+    assert set(page.also) == {f"{page.repo}:{p}" for p in (*map(still_path, told), *backgrounds)}

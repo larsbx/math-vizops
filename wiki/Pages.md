@@ -70,7 +70,7 @@ republish it when its sources move.
 
 ### Scene stills and why they matter
 
-`python -m vizops page scene-stills` — reads [`vizops/sources.toml`](https://github.com/larsbx/math-vizops/blob/main/vizops/sources.toml) in `larsbx/math-vizops`, [`wiki/images/c1-claim-graph.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/c1-claim-graph.png) in `larsbx/math-vizops`, [`wiki/images/psc-object-catalogue.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/psc-object-catalogue.png) in `larsbx/math-vizops`, [`wiki/images/wake-cycle-3-7.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/wake-cycle-3-7.png) in `larsbx/math-vizops`.
+`python -m vizops page scene-stills` — reads [`vizops/sources.toml`](https://github.com/larsbx/math-vizops/blob/main/vizops/sources.toml) in `larsbx/math-vizops`, [`wiki/images/c1-claim-graph.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/c1-claim-graph.png) in `larsbx/math-vizops`, [`wiki/images/psc-object-catalogue.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/psc-object-catalogue.png) in `larsbx/math-vizops`, [`wiki/images/wake-cycle-3-7.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/wake-cycle-3-7.png) in `larsbx/math-vizops`, [`wiki/images/wake-cycle-3-7-context.png`](https://github.com/larsbx/math-vizops/blob/main/wiki/images/wake-cycle-3-7-context.png) in `larsbx/math-vizops`.
 
 **View it:** [Scene stills and why they matter](https://claude.ai/artifact/PqW3g6VeEo6jQaQbcVd5Vc) — a published build, private to its owner until shared.
 

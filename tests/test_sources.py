@@ -18,7 +18,8 @@ adapter = "typed_graph"
 scene = "ClaimGraph"
 """
 
-EXPOSITION = """why = "w"
+EXPOSITION = """context = "c"
+why = "w"
 reading = ["r"]
 limits = "l"
 written_against = "{digest}"
@@ -104,7 +105,7 @@ def test_module_loading_does_not_swallow_process_control(tmp_path):
         (MANIFEST_HEAD + ENTRY.format(id="a") + ENTRY.format(id="a"), "declared twice"),
         (MANIFEST_HEAD + '[[scene]]\nid = "a"\n', "lacks title, repo, path, adapter, scene"),
         (MANIFEST_HEAD + ENTRY.format(id="a") + 'colour = "blue"\n', "unknown field(s) colour"),
-        (MANIFEST_HEAD + ENTRY.format(id="a") + 'why = "w"\n', "lacks reading, limits, written_against"),
+        (MANIFEST_HEAD + ENTRY.format(id="a") + 'why = "w"\n', "lacks context, reading, limits, written_against"),
         (MANIFEST_HEAD + ENTRY.format(id="a") + EXPOSITION.format(digest="abc"), "not a sha256 hex digest"),
     ],
 )

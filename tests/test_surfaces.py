@@ -88,11 +88,12 @@ def test_the_gallery_embeds_a_still_that_has_been_committed(tmp_path, monkeypatc
 def test_the_gallery_carries_an_exposition_only_where_one_is_written():
     from dataclasses import replace
 
-    plain = replace(SCENES[0], why="", reading=(), limits="", written_against="")
-    told = replace(SCENES[0], why="It matters.", reading=("Look here.",), limits="Not this.", written_against="ab" * 32)
+    plain = replace(SCENES[0], context="", why="", reading=(), limits="", written_against="")
+    told = replace(SCENES[0], context="Background.", why="It matters.", reading=("Look here.",), limits="Not this.", written_against="ab" * 32)
     assert "Why it matters" not in surfaces.gallery((plain,))
+    assert "The background" not in surfaces.gallery((plain,))
     rendered = surfaces.gallery((told,))
-    for text in ("**Why it matters.** It matters.", "- Look here.", "**What it can't show.** Not this.", "sha256:abababababab"):
+    for text in ("**The background.**", "Background.", "**Why it matters.** It matters.", "- Look here.", "**What it can't show.** Not this.", "sha256:abababababab"):
         assert text in rendered
 
 def test_the_page_gallery_links_a_published_copy_only_where_one_is_declared():
